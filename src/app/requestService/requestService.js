@@ -15,7 +15,7 @@ const {
 const { actions } = require("../constants/actions");
 const { checkForActiveRequests } = require("./utils");
 
-const policyEngine = new PolicyEngine(config);
+const policyEngine = new PolicyEngine(config, { registerApiClient: true });
 
 const renderAssociateServicesPage = (_req, res, model) => {
   return res.render("requestService/views/requestService", model);

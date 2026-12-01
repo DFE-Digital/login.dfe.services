@@ -11,7 +11,7 @@ const PolicyEngine = require("login.dfe.policy-engine");
 const logger = require("../../infrastructure/logger");
 const { getServiceRaw } = require("login.dfe.api-client/services");
 
-const policyEngine = new PolicyEngine(config);
+const policyEngine = new PolicyEngine(config, { registerApiClient: true });
 const renderAssociateRolesPage = (_req, res, model) => {
   return res.render("requestService/views/requestRoles", model);
 };

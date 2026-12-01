@@ -20,7 +20,7 @@ const {
 const { actions } = require("../constants/actions");
 const { getOrganisationRaw } = require("login.dfe.api-client/organisations");
 
-const policyEngine = new PolicyEngine(config);
+const policyEngine = new PolicyEngine(config, { registerApiClient: true });
 
 const restoreInviteSession = (req) => {
   if (!req.session.user?.isInvite && req.session.savedInvite?.isInvite) {

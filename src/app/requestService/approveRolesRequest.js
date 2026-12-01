@@ -24,7 +24,7 @@ const logger = require("../../infrastructure/logger");
 const config = require("../../infrastructure/config");
 
 const PolicyEngine = require("login.dfe.policy-engine");
-const policyEngine = new PolicyEngine(config);
+const policyEngine = new PolicyEngine(config, { registerApiClient: true });
 
 const { NotificationClient } = require("login.dfe.jobs-client");
 
