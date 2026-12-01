@@ -77,7 +77,9 @@ const getAllAvailableServices = async (req) => {
   });
   if (orgDetails?.category?.id === "054") {
     return externalServices.filter(
-      (svc) => svc.relyingParty?.client_id === "ukRlp",
+      (svc) =>
+        svc.relyingParty?.client_id === "ukRlp" ||
+        svc.relyingParty?.client_id === "checkrecordteacher",
     );
   }
   return available;

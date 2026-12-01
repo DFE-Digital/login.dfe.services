@@ -232,4 +232,48 @@ describe("when displaying the request a service page", () => {
     const services = res.render.mock.calls[0][1].services;
     expect(services.map((s) => s.id)).toContain("service-shown");
   });
+
+  it("should only include ukRlp and checkrecordteacher services for category 054 organisations", async () => {
+    const {
+      getOrganisationRaw,
+    } = require("login.dfe.api-client/organisations");
+    getOrganisationRaw.mockResolvedValue({ category: { id: "054" } });
+    checkCacheForAllServices.mockReturnValue({
+      services: [
+        {
+          id: "ukrlp-service",
+          isExternalService: true,
+          isHiddenForApprover: false,
+          isMigrated: true,
+          name: "UK RLP Service",
+          relyingParty: { client_id: "ukRlp" },
+        },
+        {
+          id: "check-record-service",
+          isExternalService: true,
+          isHiddenForApprover: false,
+          isMigrated: true,
+          name: "Check a Teacher Record Service",
+          relyingParty: { client_id: "checkrecordteacher" },
+        },
+        {
+          id: "other-service",
+          isExternalService: true,
+          isHiddenForApprover: false,
+          isMigrated: true,
+          name: "Other Service",
+          relyingParty: { client_id: "other" },
+        },
+      ],
+    });
+    getAllServicesForUserInOrg.mockReturnValue([]);
+
+    await get(req, res);
+
+    const services = res.render.mock.calls[0][1].services;
+    expect(services.map((s) => s.id)).toEqual([
+      "ukrlp-service",
+      "check-record-service",
+    ]);
+  });
 });
