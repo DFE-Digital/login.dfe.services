@@ -440,6 +440,20 @@ describe("when displaying the associate service view", () => {
       ],
     });
     getAllServicesForUserInOrg.mockReturnValue([]);
+    policyEngine.getPolicyApplicationResultsForUser.mockReturnValue([
+      {
+        id: "check-record-service",
+        policiesAppliedForUser: [],
+        rolesAvailableToUser: [],
+        serviceAvailableToUser: true,
+      },
+      {
+        id: "other-service",
+        policiesAppliedForUser: [],
+        rolesAvailableToUser: [],
+        serviceAvailableToUser: true,
+      },
+    ]);
 
     await getAssociateServices(req, res);
 
@@ -449,6 +463,52 @@ describe("when displaying the associate service view", () => {
       "check-record-service",
     ]);
   });
+
+  it.each([
+    [
+      "a denied policy result",
+      [
+        {
+          id: "check-record-service",
+          serviceAvailableToUser: false,
+        },
+      ],
+    ],
+    ["a missing policy result", []],
+  ])(
+    "should exclude checkrecordteacher for category 054 when policy returns %s",
+    async (_description, policyResults) => {
+      const {
+        getOrganisationRaw,
+      } = require("login.dfe.api-client/organisations");
+      getOrganisationRaw.mockResolvedValue({ category: { id: "054" } });
+      checkCacheForAllServices.mockReturnValue({
+        services: [
+          {
+            id: "ukrlp-service",
+            isExternalService: true,
+            isHiddenForApprover: false,
+            relyingParty: { client_id: "ukRlp" },
+          },
+          {
+            id: "check-record-service",
+            isExternalService: true,
+            isHiddenForApprover: false,
+            relyingParty: { client_id: "checkrecordteacher" },
+          },
+        ],
+      });
+      getAllServicesForUserInOrg.mockReturnValue([]);
+      policyEngine.getPolicyApplicationResultsForUser.mockReturnValue(
+        policyResults,
+      );
+
+      await getAssociateServices(req, res);
+
+      const services = res.render.mock.calls[0][1].services;
+      expect(services.map((service) => service.id)).toEqual(["ukrlp-service"]);
+    },
+  );
 
   it("then it should include the services", async () => {
     await getAssociateServices(req, res);
