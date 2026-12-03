@@ -79,8 +79,7 @@ const getAllAvailableServices = async (req) => {
     return externalServices.filter(
       (svc) =>
         svc.relyingParty?.client_id === "ukRlp" ||
-        (svc.relyingParty?.client_id === "checkrecordteacher" &&
-          available.includes(svc)),
+        svc.relyingParty?.client_id === "checkrecordteacher",
     );
   }
   return available;
