@@ -20,7 +20,8 @@ const {
 const { actions } = require("../constants/actions");
 const { getOrganisationRaw } = require("login.dfe.api-client/organisations");
 
-const policyEngine = new PolicyEngine(config);
+// This module loads at startup; register the engine's separate API client only here.
+const policyEngine = new PolicyEngine(config, { registerApiClient: true });
 
 const restoreInviteSession = (req) => {
   if (!req.session.user?.isInvite && req.session.savedInvite?.isInvite) {
