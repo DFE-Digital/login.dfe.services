@@ -8,7 +8,7 @@ const {
 const { getServiceRaw } = require("login.dfe.api-client/services");
 const { actions } = require("../constants/actions");
 const PolicyEngine = require("login.dfe.policy-engine");
-const policyEngine = new PolicyEngine(config, { registerApiClient: true });
+const policyEngine = new PolicyEngine(config);
 const { checkForActiveRequests } = require("./utils");
 const renderRequestEditRoles = (res, model) => {
   return res.render("requestService/views/requestEditRoles", { ...model });

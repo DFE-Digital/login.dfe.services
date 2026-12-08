@@ -12,7 +12,7 @@ const {
 const { getServiceRaw } = require("login.dfe.api-client/services");
 const { actions } = require("../constants/actions");
 const PolicyEngine = require("login.dfe.policy-engine");
-const policyEngine = new PolicyEngine(config, { registerApiClient: true });
+const policyEngine = new PolicyEngine(config);
 
 const renderEditServicePage = async (req, res, model) => {
   const userDetails = await getUserDetails(req);

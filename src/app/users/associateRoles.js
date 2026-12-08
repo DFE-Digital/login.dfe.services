@@ -14,7 +14,7 @@ const {
   getOrganisationAndServiceForUserV2,
 } = require("./../../infrastructure/organisations");
 const PolicyEngine = require("login.dfe.policy-engine");
-const policyEngine = new PolicyEngine(config, { registerApiClient: true });
+const policyEngine = new PolicyEngine(config);
 const { actions } = require("../constants/actions");
 const logger = require("../../infrastructure/logger");
 

@@ -10,7 +10,7 @@ const { dateFormat } = require("../helpers/dateFormatterHelper");
 const { services: daoServices } = require("login.dfe.dao");
 const { actions } = require("../constants/actions");
 const PolicyEngine = require("login.dfe.policy-engine");
-const policyEngine = new PolicyEngine(config, { registerApiClient: true });
+const policyEngine = new PolicyEngine(config);
 const { createUserBanners } = require("../home/userBannersHandlers");
 const { NotificationClient } = require("login.dfe.jobs-client");
 
