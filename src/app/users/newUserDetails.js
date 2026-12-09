@@ -133,9 +133,16 @@ const post = async (req, res) => {
   req.session.user.lastName = model.lastName;
   req.session.user.email = model.email;
   req.session.user.isInvite = true;
+  // Do not carry a target over from an earlier lookup.
+  delete req.session.user.uid;
+  delete req.session.user.inviteTarget;
 
   if (model.isDSIUser) {
     req.session.user.uid = model.uid;
+    req.session.user.inviteTarget = {
+      uid: model.uid,
+      orgId: req.params.orgId,
+    };
     return req.query.review
       ? res.sessionRedirect(
           `/approvals/${req.params.orgId}/users/${req.session.user.uid}/confirm-user?review=true`,
