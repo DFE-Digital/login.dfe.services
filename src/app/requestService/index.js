@@ -3,7 +3,9 @@ const {
   isApprover,
   isLoggedIn,
   isSelfRequest,
+  isTargetUserInOrganisation,
 } = require("../../infrastructure/utils");
+const { isServiceRequestForTarget } = require("./utils");
 const logger = require("../../infrastructure/logger");
 const { asyncWrapper } = require("login.dfe.express-helpers/error-handling");
 
@@ -122,12 +124,16 @@ const requestService = (csrf) => {
     "/:orgId/users/:uid/services/:sid/roles/:rids/approve",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(getApproveServiceRequest),
   );
   router.get(
     "/:orgId/users/:uid/services/:sid/roles/:rids/reject",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(getRejectServiceRequest),
   );
 
@@ -135,12 +141,16 @@ const requestService = (csrf) => {
     "/:orgId/users/:uid/services/:sid/roles/:rids/approve",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(postApproveServiceRquest),
   );
   router.post(
     "/:orgId/users/:uid/services/:sid/roles/:rids/reject",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(postRejectServiceRquest),
   );
 
@@ -148,12 +158,16 @@ const requestService = (csrf) => {
     "/:orgId/users/:uid/services/:sid/roles/:rids/:reqID/approve-roles-request",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(getApproveRolesRequest),
   );
   router.get(
     "/:orgId/users/:uid/services/:sid/roles/:rids/:reqID/reject-roles-request",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(getRejectRolesRequest),
   );
 
@@ -161,12 +175,16 @@ const requestService = (csrf) => {
     "/:orgId/users/:uid/services/:sid/roles/:rids/:reqID/approve-roles-request",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(postApproveRolesRquest),
   );
   router.post(
     "/:orgId/users/:uid/services/:sid/roles/:rids/:reqID/reject-roles-request",
     csrf,
     isApprover,
+    isTargetUserInOrganisation,
+    isServiceRequestForTarget,
     asyncWrapper(postRejectRolesRquest),
   );
   return router;
