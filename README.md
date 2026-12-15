@@ -10,6 +10,12 @@
 npm install
 ```
 
+The current policy-engine dependency installs a separate API-client copy.
+`src/app/users/associateServices.js` configures that copy once per worker when
+routes load at startup, using `registerApiClient: true`. Other constructors must
+not repeat registration. If dependencies are later deduplicated to share one
+API-client copy, remove this registration.
+
 Additionally, this app requires Redis as a backing service. The easiest way is to create an instance of Redis using Docker:
 
 ```
