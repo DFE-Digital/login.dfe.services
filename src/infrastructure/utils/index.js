@@ -136,6 +136,31 @@ const isTargetUserInOrganisation = async (req, res, next) => {
   }
 };
 
+const isSameId = (a, b) =>
+  Boolean(a) && Boolean(b) && a.toLowerCase() === b.toLowerCase();
+
+// Routes shared by the invite journey and member management. The target must be
+// a member of :orgId, or the user found by the email lookup for this invite.
+// The lookup result is held apart from session.user.uid, which other journeys
+// overwrite from the URL.
+const isInviteTargetOrOrganisationMember = (req, res, next) => {
+  if (!req.session.user) {
+    return res.redirect("/approvals/users");
+  }
+
+  const { orgId, uid } = req.params;
+  const isInviteTarget = [req.session.user, req.session.savedInvite].some(
+    (x) =>
+      isSameId(x?.inviteTarget?.uid, uid) &&
+      isSameId(x?.inviteTarget?.orgId, orgId),
+  );
+  if (isInviteTarget) {
+    return next();
+  }
+
+  return isTargetUserInOrganisation(req, res, next);
+};
+
 const isSelfRequest = (req, res, next) => {
   if (req.user && req.user.sub === req.params.uid) {
     return next();
@@ -235,6 +260,7 @@ module.exports = {
   isApprover,
   isApproverInSomeOrgs,
   isTargetUserInOrganisation,
+  isInviteTargetOrOrganisationMember,
   mapUserStatus,
   isSelfRequest,
   mapRole,

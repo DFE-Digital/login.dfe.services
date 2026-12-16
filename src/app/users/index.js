@@ -4,6 +4,7 @@ const {
   isApprover,
   isApproverInSomeOrgs,
   isTargetUserInOrganisation,
+  isInviteTargetOrOrganisationMember,
 } = require("../../infrastructure/utils");
 const logger = require("../../infrastructure/logger");
 const { asyncWrapper } = require("login.dfe.express-helpers/error-handling");
@@ -94,12 +95,14 @@ const users = (csrf) => {
     "/:orgId/users/:uid/confirm-user",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(getConfirmExistingUser),
   );
   router.post(
     "/:orgId/users/:uid/confirm-user",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(postConfirmExistingUser),
   );
 
@@ -158,48 +161,56 @@ const users = (csrf) => {
     "/:orgId/users/:uid/organisation-permissions",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(getOrganisationPermission),
   );
   router.post(
     "/:orgId/users/:uid/organisation-permissions",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(postOrganisationPermission),
   );
   router.get(
     "/:orgId/users/:uid/associate-services",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(getAssociateServices),
   );
   router.post(
     "/:orgId/users/:uid/associate-services",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(postAssociateServices),
   );
   router.get(
     "/:orgId/users/:uid/associate-services/:sid",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(getAssociateRoles),
   );
   router.post(
     "/:orgId/users/:uid/associate-services/:sid",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(postAssociateRoles),
   );
   router.get(
     "/:orgId/users/:uid/confirm-details",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(getConfirmNewUser),
   );
   router.post(
     "/:orgId/users/:uid/confirm-details",
     csrf,
     isApprover,
+    isInviteTargetOrOrganisationMember,
     asyncWrapper(postConfirmNewUser),
   );
 

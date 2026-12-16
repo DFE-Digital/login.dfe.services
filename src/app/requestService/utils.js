@@ -129,7 +129,34 @@ const createServiceRequest = async (
   });
 };
 
+// A request id supplied with a review link must belong to the user and
+// organisation in that link, as the request is updated by id alone.
+const isServiceRequestForTarget = async (req, res, next) => {
+  try {
+    const requestId = req.params.reqID || req.query.reqId;
+    if (!requestId) {
+      return next();
+    }
+
+    const { orgId, uid } = req.params;
+    const request =
+      typeof requestId === "string"
+        ? await services.getUserServiceRequest(requestId)
+        : undefined;
+    if (
+      request?.organisation_id?.toLowerCase() === orgId.toLowerCase() &&
+      request?.user_id?.toLowerCase() === uid.toLowerCase()
+    ) {
+      return next();
+    }
+    return res.status(401).render("errors/views/notAuthorised");
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
+  isServiceRequestForTarget,
   getUserServiceRequestStatus,
   updateServiceRequest,
   createServiceRequest,

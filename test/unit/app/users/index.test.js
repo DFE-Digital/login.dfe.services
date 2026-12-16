@@ -16,6 +16,7 @@ const users = require("./../../../../src/app/users");
 const {
   isApprover,
   isTargetUserInOrganisation,
+  isInviteTargetOrOrganisationMember,
 } = require("./../../../../src/infrastructure/utils");
 
 // The users router is a module-level singleton, so build it once.
@@ -41,7 +42,7 @@ const orgScopedActionPaths = [
 ];
 
 // In the invite-existing-user journey the target is not yet a member of the
-// organisation, so these routes must not require membership.
+// organisation, so these routes also accept the user looked up for the invite.
 const inviteJourneyPaths = [
   "/:orgId/users/:uid/confirm-user",
   "/:orgId/users/:uid/organisation-permissions",
@@ -62,9 +63,18 @@ describe.each(["get", "post"])("users router %s routes", (method) => {
     },
   );
 
-  it.each(inviteJourneyPaths)("%s does not check target membership", (path) => {
-    expect(handlersFor(method, path)).not.toContain(isTargetUserInOrganisation);
-  });
+  it.each(inviteJourneyPaths)(
+    "%s checks the invite target or membership after isApprover",
+    (path) => {
+      const handlers = handlersFor(method, path);
+      const approverIndex = handlers.indexOf(isApprover);
+
+      expect(approverIndex).toBeGreaterThan(-1);
+      expect(handlers[approverIndex + 1]).toBe(
+        isInviteTargetOrOrganisationMember,
+      );
+    },
+  );
 });
 
 it("classifies every org-scoped :uid route as guarded or invite journey", () => {
